@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darpan Jiyani | AI Data Engineer</title>
-<meta name="description" content="Darpan Jiyani, AI Data Engineer in San Jose, CA. Data pipelines, lakehouses and LLM tools: 15 projects with code, plus work at UL Solutions, Keysight and Cerebulb.">
+<meta name="description" content="Darpan Jiyani, AI Data Engineer in San Jose, CA. Data pipelines, lakehouses and LLM tools: 16 projects with code, plus work at UL Solutions, Keysight and Cerebulb.">
 <link rel="canonical" href="https://darpanjiyani.com/">
 <script type="application/ld+json">[
  {
@@ -58,7 +58,7 @@
 ]</script>
 
 <meta property="og:title" content="Darpan Jiyani, AI Data Engineer">
-<meta property="og:description" content="Data pipelines, lakehouses and LLM tools. 15 projects with code.">
+<meta property="og:description" content="Data pipelines, lakehouses and LLM tools. 16 projects with code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://darpanjiyani.com/">
 <meta property="og:site_name" content="Darpan Jiyani">
@@ -68,7 +68,7 @@
 <meta property="og:image:alt" content="Darpan Jiyani, AI Data Engineer. Data pipelines, lakehouses and the AI tools that run on top of them.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Darpan Jiyani, AI Data Engineer">
-<meta name="twitter:description" content="Data pipelines, lakehouses and LLM tools. 15 projects with code.">
+<meta name="twitter:description" content="Data pipelines, lakehouses and LLM tools. 16 projects with code.">
 <meta name="twitter:image" content="https://darpanjiyani.com/og-image.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -837,6 +837,18 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
   .wrap { padding-inline: 20px; }
   .top-name { font-size: 20px; }
 }
+
+/* Richer gold-and-brown tones: espresso for things you click, deep bronze for results, honey check marks */
+:root { --espresso: #2e2016; --espresso-2: #4a3422; --bronze: #6a4914; --honey: #ecd08f; }
+.btn-primary { background: var(--espresso); }
+.btn-primary:hover { background: var(--espresso-2); }
+.chip[aria-pressed="true"], .fit-tab[aria-selected="true"] { background: var(--espresso); border-color: var(--espresso); }
+.c-open:hover, .top nav a.nav-cv:hover, .demo-btn:hover { background: var(--espresso); border-color: var(--espresso); }
+.pf-now { color: var(--bronze); }
+.fr-proof b { color: var(--bronze); }
+.fr-need::before { background: var(--honey); color: var(--bronze); }
+.mc-dot-b, .mc-strong { fill: var(--bronze); }
+.top { border-bottom-color: rgba(176, 133, 47, .55); }
 </style>
 </head>
 <body class="has-spy">
@@ -1254,15 +1266,32 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
       <div class="sec-head reveal">
         <span class="sec-num">03</span>
         <h2>More projects</h2>
-        <p>10 more, from lakehouse builds to full-stack apps. Use the arrows, swipe, or drag to browse. Open any card for the full story.</p>
+        <p>11 more, from lakehouse builds to full-stack apps. Use the arrows, swipe, or drag to browse. Open any card for the full story.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter projects by type">
-        <button type="button" class="chip" id="filter-all" data-filter="all" aria-pressed="true">All <span class="chip-n">10</span></button><button type="button" class="chip" id="filter-de" data-filter="de" aria-pressed="false">Data engineering <span class="chip-n">5</span></button><button type="button" class="chip" id="filter-ai" data-filter="ai" aria-pressed="false">AI and ML <span class="chip-n">3</span></button><button type="button" class="chip" id="filter-an" data-filter="an" aria-pressed="false">Analytics <span class="chip-n">4</span></button><button type="button" class="chip" id="filter-sw" data-filter="sw" aria-pressed="false">Software <span class="chip-n">2</span></button>
-        <span class="showing" id="showing" aria-live="polite">Showing 10 of 10</span>
+        <button type="button" class="chip" id="filter-all" data-filter="all" aria-pressed="true">All <span class="chip-n">11</span></button><button type="button" class="chip" id="filter-de" data-filter="de" aria-pressed="false">Data engineering <span class="chip-n">6</span></button><button type="button" class="chip" id="filter-ai" data-filter="ai" aria-pressed="false">AI and ML <span class="chip-n">4</span></button><button type="button" class="chip" id="filter-an" data-filter="an" aria-pressed="false">Analytics <span class="chip-n">4</span></button><button type="button" class="chip" id="filter-sw" data-filter="sw" aria-pressed="false">Software <span class="chip-n">2</span></button>
+        <span class="showing" id="showing" aria-live="polite">Showing 11 of 11</span>
       </div>
       <div class="rail-wrap">
         <div class="rail-stage">
           <div class="rail" id="project-list" tabindex="0" role="region" aria-label="More projects, scroll sideways">
+        <article class="card" data-cats="ai de" data-slug="dealsense">
+          <p class="c-kind">AI agent / automation</p>
+          <div class="c-fig"><span class="p-num">$0</span><span class="p-cap">a day to run (no API keys or paid services, at most 4 web searches a day)</span></div>
+          <h3 class="c-title">DealSense</h3>
+          <p class="c-sum">A daily Claude agent that reads card promo emails and sends one ranked deals digest, with the best card to use for each category.</p>
+          <div class="c-foot">
+            <button type="button" class="c-open" aria-haspopup="dialog">Read more <span aria-hidden="true">&rarr;</span></button>
+            <span class="p-links c-links"><a href="https://github.com/Darpanjiyani/dealsense-agent" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&nearr;</span></a></span>
+          </div>
+          <div class="c-detail" hidden>
+            <p class="p-kind">AI agent / automation</p>
+            <h3 class="d-title">DealSense</h3>
+            <p class="p-sum">A daily Claude agent that reads card promo emails and sends one ranked deals digest, with the best card to use for each category.</p>
+            <p class="flow" aria-label="Data flow"><span class="f-step">Gmail promo emails (allowlisted senders only)</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">LLM extraction to JSON</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">validation, dedup and scoring ledger</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">card rules in YAML</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">HTML digest email</span></p><ul class="bul"><li>Built a daily Claude agent that reads card and bank promo emails in Gmail and sends one ranked deals digest</li><li>Turned messy promo emails into schema-validated JSON with LLM extraction, then ran dedup and scoring in Python</li><li>Fingerprinted deals by issuer, merchant and offer shape so re-sent or extended promos never show up twice</li><li>Modeled card rules in YAML (rotating 5% quarters, monthly picks, caps) to choose the best card per category by date</li><li>Wrote a self-test that replays <strong>4 days</strong> of runs and a privacy scan that blocks personal data; both run in GitHub Actions</li><li>Added failure alerts that skip the ledger commit on hard errors, so a broken run never loses a deal</li></ul><p class="p-stack"><span class="lab">Stack</span> Python, Claude, Gmail API, YAML, GitHub Actions</p>
+            <p class="p-links"><a href="https://github.com/Darpanjiyani/dealsense-agent" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&nearr;</span></a></p>
+          </div>
+        </article>
         <article class="card" data-cats="de an" data-slug="pricing-data-quality-monitor">
           <p class="c-kind">Data quality monitoring</p>
           <div class="c-fig"><span class="p-num">99.2%</span><span class="p-cap">of planted errors caught on real data (129 of 130)</span></div>
