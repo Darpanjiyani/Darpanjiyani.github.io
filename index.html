@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darpan Jiyani | AI Data Engineer</title>
-<meta name="description" content="Darpan Jiyani, AI Data Engineer in San Jose, CA. Data pipelines, lakehouses and LLM tools: 16 projects with code, plus work at UL Solutions, Keysight and Cerebulb.">
+<meta name="description" content="Darpan Jiyani, AI Data Engineer in San Jose, CA. Data pipelines, lakehouses and LLM tools: 17 projects with code, plus work at UL Solutions, Keysight and Cerebulb.">
 <link rel="canonical" href="https://darpanjiyani.com/">
 <script type="application/ld+json">[
  {
@@ -58,7 +58,7 @@
 ]</script>
 
 <meta property="og:title" content="Darpan Jiyani, AI Data Engineer">
-<meta property="og:description" content="Data pipelines, lakehouses and LLM tools. 16 projects with code.">
+<meta property="og:description" content="Data pipelines, lakehouses and LLM tools. 17 projects with code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://darpanjiyani.com/">
 <meta property="og:site_name" content="Darpan Jiyani">
@@ -68,7 +68,7 @@
 <meta property="og:image:alt" content="Darpan Jiyani, AI Data Engineer. Data pipelines, lakehouses and the AI tools that run on top of them.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Darpan Jiyani, AI Data Engineer">
-<meta name="twitter:description" content="Data pipelines, lakehouses and LLM tools. 16 projects with code.">
+<meta name="twitter:description" content="Data pipelines, lakehouses and LLM tools. 17 projects with code.">
 <meta name="twitter:image" content="https://darpanjiyani.com/og-image.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -518,6 +518,9 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
 .mc-bar { fill: var(--gold); }
 .mc-seg { fill: none; stroke: var(--gold); stroke-width: 9; stroke-linecap: butt; }
 .mc-core { fill: var(--panel); stroke: var(--gold-ink); stroke-width: 1.5; }
+.mc-col { fill: var(--gold); fill-opacity: .45; transform-box: fill-box; transform-origin: center bottom; }
+.mc-col.mc-hi { fill: var(--gold-ink); fill-opacity: 1; }
+.mc-avg { stroke: #7a705e; stroke-width: 1.25; stroke-dasharray: 3 3; }
 .mc-grow-x { transform-box: fill-box; transform-origin: left center; }
 .mc-grow-y { transform-box: fill-box; transform-origin: center bottom; }
 .mc-pop, .mc-live { transform-box: fill-box; transform-origin: center; }
@@ -527,6 +530,8 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
   .js .project.reveal .mc-grow-x { transform: scaleX(0); transition: transform 1s calc(.35s + var(--i, 0) * .15s) var(--ease); }
   .js .project.reveal .mc-grow-y { transform: scaleY(0); transition: transform .8s .3s var(--ease); }
   .js .project.reveal.in .mc-grow-x, .js .project.reveal.in .mc-grow-y { transform: none; }
+  .js .project.reveal .mc-col { transform: scaleY(0); transition: transform .7s calc(.3s + var(--i, 0) * .07s) var(--ease); }
+  .js .project.reveal.in .mc-col { transform: none; }
   .js .project.reveal .mc-pop { transform: scale(0); transition: transform .4s 1.5s var(--ease); }
   .js .project.reveal.in .mc-pop { transform: none; }
   .js .project.reveal .mc-seg { opacity: 0; transition: opacity .35s calc(.3s + var(--i) * .08s); }
@@ -847,7 +852,7 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
 .pf-now { color: var(--bronze); }
 .fr-proof b { color: var(--bronze); }
 .fr-need::before { background: var(--honey); color: var(--bronze); }
-.mc-dot-b, .mc-strong { fill: var(--bronze); }
+.mc-dot-b, .mc-strong, .mc-col.mc-hi { fill: var(--bronze); }
 .top { border-bottom-color: rgba(176, 133, 47, .55); }
 </style>
 </head>
@@ -1032,7 +1037,7 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
         <p class="fit-pitch">I test every result against a baseline, then explain it so people can act.</p>
         <div class="fit-table">
           <p class="fit-th" aria-hidden="true"><span>What you need</span><span>Where I have done it</span></p>
-          <ul class="fit-rows"><li><span class="fr-need">Analytics that drive action</span><span class="fr-proof"><b>2–3 hours → under 5 min</b> for operator alerts<span class="fr-dot" aria-hidden="true"> · </span><span class="fr-src">Keysight</span></span></li><li><span class="fr-need">Experiment design</span><span class="fr-proof"><b>15 LLMs</b> benchmarked; all 5 fine-tuned models beat their baselines<span class="fr-dot" aria-hidden="true"> · </span><a class="fr-src fr-link" href="#p-simulation-of-domain-expert-in-llm-models">Domain Expert LLMs</a></span></li><li><span class="fr-need">Deep learning</span><span class="fr-proof"><b>~75% top-1</b> accuracy on 345 sketch classes, under 100 ms per answer<span class="fr-dot" aria-hidden="true"> · </span><a class="fr-src fr-link" href="#more-projects" data-open="doodle-recognition-using-deep-learning">Doodle Recognition</a></span></li><li><span class="fr-need">Efficient modeling</span><span class="fr-proof">LoRA within ~1 point of full fine-tuning, with <b>24× fewer</b> parameters<span class="fr-dot" aria-hidden="true"> · </span><a class="fr-src fr-link" href="#more-projects" data-open="multimodal-llm-for-cancer-pathology-classification">Cancer Pathology</a></span></li></ul>
+          <ul class="fit-rows"><li><span class="fr-need">Analytics that drive action</span><span class="fr-proof"><b>2–3 hours → under 5 min</b> for operator alerts<span class="fr-dot" aria-hidden="true"> · </span><span class="fr-src">Keysight</span></span></li><li><span class="fr-need">Predictive modeling</span><span class="fr-proof">Churn model with <b>2.8×</b> top-decile lift, plus a <b>3.8%</b> ROI break-even<span class="fr-dot" aria-hidden="true"> · </span><a class="fr-src fr-link" href="#p-sku-attach-retention-roi-model">SKU Attach</a></span></li><li><span class="fr-need">Experiment design</span><span class="fr-proof"><b>15 LLMs</b> benchmarked; all 5 fine-tuned models beat their baselines<span class="fr-dot" aria-hidden="true"> · </span><a class="fr-src fr-link" href="#p-simulation-of-domain-expert-in-llm-models">Domain Expert LLMs</a></span></li><li><span class="fr-need">Deep learning</span><span class="fr-proof"><b>~75% top-1</b> accuracy on 345 sketch classes, under 100 ms per answer<span class="fr-dot" aria-hidden="true"> · </span><a class="fr-src fr-link" href="#more-projects" data-open="doodle-recognition-using-deep-learning">Doodle Recognition</a></span></li></ul>
         </div>
         <div class="fit-foot">
           <a class="btn btn-primary fit-mail" href="mailto:darpanjiyani78@gmail.com?subject=Data%20Scientist%20role">Email me about a Data Scientist role <span aria-hidden="true">&rarr;</span></a>
@@ -1150,6 +1155,33 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
           </div>
         </div>
       </article>
+      <article class="project feat" id="p-sku-attach-retention-roi-model">
+        <div class="p-fig">
+          <span class="p-num">2.8×</span>
+          <span class="p-cap">churn rate in the riskiest 10% the model flags, vs the average customer</span>
+          <svg class="mc" viewBox="0 0 200 100" role="img" aria-label="Bar chart: actual churn by predicted-risk tenth, from 1% in the lowest-risk tenth to 76% in the riskiest, against a 27% average. Out-of-fold scores for all 7,043 customers.">
+  <rect class="mc-col" style="--i:0" x="0" y="82.5" width="13" height="1.5" rx="1.5"/><rect class="mc-col" style="--i:1" x="17" y="81.9" width="13" height="2.1" rx="1.5"/><rect class="mc-col" style="--i:2" x="34" y="80.2" width="13" height="3.8" rx="1.5"/><rect class="mc-col" style="--i:3" x="51" y="75.4" width="13" height="8.6" rx="1.5"/><rect class="mc-col" style="--i:4" x="68" y="70.6" width="13" height="13.4" rx="1.5"/><rect class="mc-col" style="--i:5" x="85" y="63.5" width="13" height="20.5" rx="1.5"/><rect class="mc-col" style="--i:6" x="102" y="55.9" width="13" height="28.1" rx="1.5"/><rect class="mc-col" style="--i:7" x="119" y="47.7" width="13" height="36.3" rx="1.5"/><rect class="mc-col" style="--i:8" x="136" y="32.2" width="13" height="51.8" rx="1.5"/><rect class="mc-col mc-hi" style="--i:9" x="153" y="17.5" width="13" height="66.5" rx="1.5"/>
+  <line class="mc-axis" x1="0" y1="84" x2="166" y2="84"/>
+  <line class="mc-avg" x1="0" y1="60.8" x2="166" y2="60.8"/>
+  <text class="mc-lab" x="0" y="55.8">27% average</text>
+  <text class="mc-val mc-strong" x="159.5" y="12.5" text-anchor="middle">76%</text>
+  <text class="mc-lab" x="0" y="98">lowest risk</text><text class="mc-lab" x="166" y="98" text-anchor="end">riskiest 10%</text>
+</svg>
+        </div>
+        <div class="p-body">
+          <div class="p-text">
+            <p class="p-kind">Analytics, churn model and ROI</p>
+            <h3>SKU Attach &amp; Retention ROI Model</h3>
+            <p class="p-sum">Which add-ons do telecom customers buy, which go with lower churn, and would a free add-on for at-risk customers pay off? SQL, a churn model and an Excel cost model answer it on 7,043 customers.</p>
+            <p class="flow" aria-label="Data flow"><span class="f-step">IBM Telco data (7,043 customers)</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">SQL attach rates</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">churn risk model</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">Excel ROI model</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">10,000-run Monte Carlo</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">Streamlit dashboard</span></p>
+            <p class="p-links"><a href="https://sku-attach-roi-darpan.streamlit.app/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">&nearr;</span></a><a href="https://github.com/Darpanjiyani/sku-attach-roi" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&nearr;</span></a><button type="button" class="arch-open" aria-haspopup="dialog" data-arch="sku">Architecture <span aria-hidden="true">&#x2922;</span></button></p>
+            <details class="more">
+              <summary><span class="more-open">Build details</span><span class="more-close">Hide details</span></summary>
+              <ul class="bul"><li>Calculated attach rates for <strong>7</strong> add-on SKUs across <strong>7,043</strong> telecom customers in SQL (CTEs, window functions), cross-checked in pandas with chi-square tests</li><li>Estimated each add-on's monthly price with a regression on the services customers hold (R² <strong>0.9988</strong>), since the data has no price list</li><li>Trained a scikit-learn churn model with 5-fold cross-validation: test ROC-AUC <strong>0.847</strong> and <strong>2.79×</strong> top-decile lift over a class-prior baseline</li><li>Built a formula-driven Excel cost-benefit model (<strong>112</strong> formulas) for a free OnlineSecurity offer that breaks even at a <strong>3.8%</strong> relative churn cut</li><li>Ran a <strong>10,000</strong>-run Monte Carlo that matches the Excel base case to the cent: targeting by risk won per customer in <strong>97%</strong> of runs, with a <strong>3.3%</strong> chance of loss</li><li>Deployed a Streamlit dashboard where a risk slider and 8 assumption inputs recalculate ROI live, backed by <strong>8</strong> pytest tests</li></ul><p class="p-note">Uses IBM's public Telco Customer Churn sample, not company data. The ROI figures come from stated assumptions, and the offer's real effect would need an A/B test. The demo sleeps when idle, so the first visit may need a moment to wake it.</p><p class="p-stack"><span class="lab">Stack</span> Python, SQL (SQLite), pandas, NumPy, SciPy, scikit-learn, Excel (openpyxl), matplotlib, Streamlit, Altair, pytest</p>
+            </details>
+          </div>
+        </div>
+      </article>
       <article class="project feat" id="p-real-time-ride-analytics">
         <div class="p-fig">
           <span class="p-num">10</span>
@@ -1201,32 +1233,6 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
           </div>
         </div>
       </article>
-      <article class="project feat" id="p-transportation-analytics-lakehouse-pipeline">
-        <div class="p-fig">
-          <span class="p-num">10</span>
-          <span class="p-cap">city-level views feeding Databricks dashboards and Genie</span>
-          <svg class="mc" viewBox="0 0 200 96" role="img" aria-label="Ring diagram: one gold fact view split into 10 city-level views">
-  <path class="mc-seg" style="--i:0" d="M52.3 10.1 A38 38 0 0 1 70.5 16.0"/><path class="mc-seg" style="--i:1" d="M74.1 18.7 A38 38 0 0 1 85.4 34.1"/><path class="mc-seg" style="--i:2" d="M86.8 38.4 A38 38 0 0 1 86.8 57.6"/><path class="mc-seg" style="--i:3" d="M85.4 61.9 A38 38 0 0 1 74.1 77.3"/><path class="mc-seg" style="--i:4" d="M70.5 80.0 A38 38 0 0 1 52.3 85.9"/><path class="mc-seg" style="--i:5" d="M47.7 85.9 A38 38 0 0 1 29.5 80.0"/><path class="mc-seg" style="--i:6" d="M25.9 77.3 A38 38 0 0 1 14.6 61.9"/><path class="mc-seg" style="--i:7" d="M13.2 57.6 A38 38 0 0 1 13.2 38.4"/><path class="mc-seg" style="--i:8" d="M14.6 34.1 A38 38 0 0 1 25.9 18.7"/><path class="mc-seg" style="--i:9" d="M29.5 16.0 A38 38 0 0 1 47.7 10.1"/>
-  <circle class="mc-core" cx="50" cy="48" r="22"/>
-  <text class="mc-val mc-strong" x="50" y="52" text-anchor="middle">gold</text>
-  <text class="mc-lab" x="104" y="40">1 fact view</text>
-  <text class="mc-lab" x="104" y="58">→ 10 city views</text>
-</svg>
-        </div>
-        <div class="p-body">
-          <div class="p-text">
-            <p class="p-kind">Streaming ingestion and CDC</p>
-            <h3>Transportation Analytics Lakehouse Pipeline</h3>
-            <p class="p-sum">Trip data for 10 cities lands in Delta tables as a stream, passes quality checks and CDC upserts, then feeds views for each city team.</p>
-            <p class="flow" aria-label="Data flow"><span class="f-step">AWS S3</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">Auto Loader</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">Lakeflow pipeline</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">Delta + Change Data Feed</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">gold fact view</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">dashboards + Genie</span></p>
-            <p class="p-links"><a href="https://github.com/Darpanjiyani/Transportation-Analytics-Lakehouse-Pipeline" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&nearr;</span></a><button type="button" class="arch-open" aria-haspopup="dialog" data-arch="transport">Architecture <span aria-hidden="true">&#x2922;</span></button></p>
-            <details class="more">
-              <summary><span class="more-open">Build details</span><span class="more-close">Hide details</span></summary>
-              <ul class="bul"><li>Ingested trip data from S3 as a stream with Databricks Auto Loader and Lakeflow into Delta tables with Change Data Feed</li><li>Added data quality checks and automatic CDC upserts into an SCD Type 1 trips table, plus a holiday-flagged calendar table</li><li>Published a gold trips fact view and <strong>10 city-level views</strong> feeding Databricks dashboards and Genie</li></ul><p class="p-stack"><span class="lab">Stack</span> Databricks, Auto Loader, Lakeflow Declarative Pipelines, Delta Lake, Unity Catalog, Change Data Feed, AWS S3</p>
-            </details>
-          </div>
-        </div>
-      </article>
       <article class="project feat" id="p-resume-evidence-tailor">
         <div class="p-fig">
           <span class="p-num">2 min</span>
@@ -1266,11 +1272,11 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
       <div class="sec-head reveal">
         <span class="sec-num">03</span>
         <h2>More projects</h2>
-        <p>11 more, from lakehouse builds to full-stack apps. Use the arrows, swipe, or drag to browse. Open any card for the full story.</p>
+        <p>12 more, from lakehouse builds to full-stack apps. Use the arrows, swipe, or drag to browse. Open any card for the full story.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter projects by type">
-        <button type="button" class="chip" id="filter-all" data-filter="all" aria-pressed="true">All <span class="chip-n">11</span></button><button type="button" class="chip" id="filter-de" data-filter="de" aria-pressed="false">Data engineering <span class="chip-n">6</span></button><button type="button" class="chip" id="filter-ai" data-filter="ai" aria-pressed="false">AI and ML <span class="chip-n">4</span></button><button type="button" class="chip" id="filter-an" data-filter="an" aria-pressed="false">Analytics <span class="chip-n">4</span></button><button type="button" class="chip" id="filter-sw" data-filter="sw" aria-pressed="false">Software <span class="chip-n">2</span></button>
-        <span class="showing" id="showing" aria-live="polite">Showing 11 of 11</span>
+        <button type="button" class="chip" id="filter-all" data-filter="all" aria-pressed="true">All <span class="chip-n">12</span></button><button type="button" class="chip" id="filter-de" data-filter="de" aria-pressed="false">Data engineering <span class="chip-n">7</span></button><button type="button" class="chip" id="filter-ai" data-filter="ai" aria-pressed="false">AI and ML <span class="chip-n">4</span></button><button type="button" class="chip" id="filter-an" data-filter="an" aria-pressed="false">Analytics <span class="chip-n">4</span></button><button type="button" class="chip" id="filter-sw" data-filter="sw" aria-pressed="false">Software <span class="chip-n">2</span></button>
+        <span class="showing" id="showing" aria-live="polite">Showing 12 of 12</span>
       </div>
       <div class="rail-wrap">
         <div class="rail-stage">
@@ -1307,6 +1313,23 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
             <p class="p-sum">Every weekday a GitHub Action loads end-of-day prices for 30 large-cap stocks and the Treasury yield curve from two publishers, runs 16 data quality checks, and writes an HTML report of every flag.</p>
             <p class="flow" aria-label="Data flow"><span class="f-step">Yahoo Finance, Treasury, FRED</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">SQLite</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">16 SQL and statistical checks</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">HTML report + issues CSV</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">plant errors, score recall and precision</span></p><ul class="bul"><li>Built <strong>16 checks</strong> in SQL and Python, from gaps-and-islands stale-price detection to robust z-scores on market-adjusted returns, across <strong>30 stocks</strong> and <strong>14 Treasury tenors</strong></li><li>Compared the yield curve from two publishers, Treasury and FRED, and flagged any tenor where they differ by more than <strong>2 bp</strong></li><li>Planted <strong>130 known errors</strong> in real data from Jan 2023 to Nov 2026 (29,310 price rows, about 23,800 yield rows): the checks caught <strong>129</strong> (99.2% recall) at <strong>97.7% precision</strong>, with 3 false alarms</li><li>Every caught error was flagged by the check built for its type; the one miss was a small yield spike, likely on a bill tenor FRED doesn't publish</li></ul><p class="p-stack"><span class="lab">Stack</span> Python, SQL (SQLite, window functions), pandas, NumPy, matplotlib, pytest, GitHub Actions</p>
             <p class="p-links"><a href="https://github.com/Darpanjiyani/pricing-data-quality-monitor" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&nearr;</span></a></p>
+          </div>
+        </article>
+        <article class="card" data-cats="de" data-slug="transportation-analytics-lakehouse-pipeline">
+          <p class="c-kind">Streaming ingestion and CDC</p>
+          <div class="c-fig"><span class="p-num">10</span><span class="p-cap">city-level views feeding Databricks dashboards and Genie</span></div>
+          <h3 class="c-title">Transportation Analytics Lakehouse Pipeline</h3>
+          <p class="c-sum">Trip data for 10 cities streams from S3 into Delta tables, with quality checks, CDC upserts and a view for each city team.</p>
+          <div class="c-foot">
+            <button type="button" class="c-open" aria-haspopup="dialog">Read more <span aria-hidden="true">&rarr;</span></button>
+            <span class="p-links c-links"><a href="https://github.com/Darpanjiyani/Transportation-Analytics-Lakehouse-Pipeline" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&nearr;</span></a></span>
+          </div>
+          <div class="c-detail" hidden>
+            <p class="p-kind">Streaming ingestion and CDC</p>
+            <h3 class="d-title">Transportation Analytics Lakehouse Pipeline</h3>
+            <p class="p-sum">Trip data for 10 cities lands in Delta tables as a stream, passes quality checks and CDC upserts, then feeds views for each city team.</p>
+            <p class="flow" aria-label="Data flow"><span class="f-step">AWS S3</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">Auto Loader</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">Lakeflow pipeline</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">Delta + Change Data Feed</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">gold fact view</span><span class="f-arrow" aria-hidden="true">&rarr;</span><span class="f-step">dashboards + Genie</span></p><ul class="bul"><li>Ingested trip data from S3 as a stream with Databricks Auto Loader and Lakeflow into Delta tables with Change Data Feed</li><li>Added data quality checks and automatic CDC upserts into an SCD Type 1 trips table, plus a holiday-flagged calendar table</li><li>Published a gold trips fact view and <strong>10 city-level views</strong> feeding Databricks dashboards and Genie</li></ul><p class="p-stack"><span class="lab">Stack</span> Databricks, Auto Loader, Lakeflow Declarative Pipelines, Delta Lake, Unity Catalog, Change Data Feed, AWS S3</p>
+            <p class="p-links"><a href="https://github.com/Darpanjiyani/Transportation-Analytics-Lakehouse-Pipeline" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&nearr;</span></a><button type="button" class="arch-open" aria-haspopup="dialog" data-arch="transport">Architecture <span aria-hidden="true">&#x2922;</span></button></p>
           </div>
         </article>
         <article class="card" data-cats="ai" data-slug="multimodal-llm-for-cancer-pathology-classification">
@@ -1586,6 +1609,7 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
   <p class="lb-hint">Click the diagram or press Zoom in to see it at full size. Esc closes.</p>
 </dialog>
 <script type="text/plain" id="arch-src-ai-data-agent" data-title="AI Data Agent" data-alt="Architecture of the AI Data Agent: a Streamlit chat app sends each question to a Claude router, which sends it to a SQL Analyst pipeline (rewrite, schema notes, generate SQL, safety checks, execute read-only, explain) or an ETL Analyst tool loop with human approval before loading. Data lives in PostgreSQL, and an evaluation harness measures 89.4% to 99.3% execution accuracy." data-w="2400" data-h="1890">arch-ai-data-agent.png</script>
+<script type="text/plain" id="arch-src-sku" data-title="SKU Attach &amp; Retention ROI Model" data-alt="Architecture of the SKU Attach and Retention ROI Model. Data: the public IBM Telco Customer Churn CSV (7,043 customers, 7 add-on SKUs) is loaded into SQLite. Analyze: attach_rates.sql (CTE and UNION ALL) and attach_by_contract.sql (RANK window) compute attach rates and churn per SKU, cross-checked in pandas with chi-square tests, and a regression on the services each customer holds recovers implied add-on prices with R squared 0.9988. Churn model: a class-prior baseline, logistic regression and gradient boosting are compared with 5-fold cross-validation and a 25% holdout; logistic regression is kept (test ROC-AUC 0.847, top-decile lift 2.79x) and gives every customer an out-of-fold risk score. Cost-benefit and risk: offer assumptions, the OnlineSecurity price and the risk scores feed an Excel model with 112 formulas comparing a risk-targeted offer with an untargeted one, which breaks even at a 3.8% relative churn cut. monte_carlo.py rebuilds the Excel math to the cent and runs 10,000 seeded scenarios, a tornado ranking shows the churn cut drives most of the uncertainty, and a Streamlit dashboard recalculates everything live. Eight pytest tests check SQL against pandas, the model against the baseline, Excel against Python, the Monte Carlo and the dashboard default." data-w="2400" data-h="1523">arch-sku.png</script>
 <script type="text/plain" id="arch-src-ride" data-title="Real-Time Ride Analytics" data-alt="Architecture of Real-Time Ride Analytics: a Python producer (FastAPI booking app, ride event generator, batched producer) sends events over Kafka to Azure Event Hubs. A Databricks Lakeflow Declarative Pipeline reads them into bronze.rides_raw, quarantines unparseable JSON, cleans rides in silver.stg_rides with expectations and a 2,000-ride backfill, joins 6 lookup tables in silver.silver_obt, and builds gold SCD Type 1 and Type 2 dimensions, a rides fact table and hourly city metrics. Quality rules, the quarantine table, event-time CDC ordering, tests, CI and the Asset Bundle deploy are highlighted as additions to the tutorial." data-w="2400" data-h="1545">arch-ride.png</script>
 <script type="text/plain" id="arch-src-transport" data-title="Transportation Analytics Lakehouse Pipeline" data-alt="Architecture of the Transportation Analytics Lakehouse Pipeline: a simplified transportation app (trips, application server, relational database) is pulled by a data fetch service into an AWS S3 landing folder, simulated by uploading files. In Databricks, Auto Loader streams the files into bronze Delta tables with Change Data Feed, silver applies data quality checks, CDC upserts into an SCD Type 1 trips table and a holiday-flagged calendar table, and gold publishes a trips fact view and 10 city-level views that feed Databricks dashboards and Genie." data-w="2400" data-h="1320">arch-transport.png</script>
 <script type="text/plain" id="arch-src-tailor" data-title="Resume Evidence Tailor" data-alt="Architecture of the Resume Evidence Tailor, a Claude Agent Skill. Inputs: the attached resume, evidence_bank.md (Project Library and skills; bracketed lines are unconfirmed and never used), the job posting, and role and industry profiles, of which only the matching sections are read. Tailor: Claude follows SKILL.md, loading the evidence (Step 00), ranking the job's top 5 to 8 requirements with its role type and industry (Step 0), tailoring in priority order (headline, skills, bullets, business impact, project scoring and swaps, summary, relevance pass), then editing a copy of the .docx with the same sections, bullets, lines and spacing. Checks: ai_tells.py, a unique-opening-verbs one-liner and check_resume.py (facts vs sources, layout vs original, links) must pass; any flag sends the work back to be fixed and re-run. Output: the tailored one-page resume, report.md with a keyword table, project scores and gap triage, and a Confirm Before Sending list of uncertain or derived facts kept out of the file. Tailoring time fell from 15 to 20 minutes by hand to about 2 minutes." data-w="2400" data-h="1485">arch-tailor.png</script>
@@ -1901,13 +1925,17 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
     var body = document.getElementById('arch-body'), zoom = document.getElementById('arch-zoom');
     var opener = null;
     function setZoom(on) { body.classList.toggle('zoomed', on); zoom.setAttribute('aria-pressed', on ? 'true' : 'false'); zoom.textContent = on ? 'Fit to screen' : 'Zoom in'; }
-    document.querySelectorAll('.arch-open').forEach(function (b) {
-      function warm() {     /* start downloading the diagram as soon as the pointer or focus reaches its button */
-        var s = document.getElementById('arch-src-' + b.getAttribute('data-arch'));
-        if (s && !b._warm) { b._warm = new Image(); b._warm.src = s.textContent.trim(); }
-      }
-      b.addEventListener('pointerenter', warm); b.addEventListener('focus', warm); b.addEventListener('touchstart', warm, { passive: true });
-      b.addEventListener('click', function () {
+    /* Listen on the document so buttons copied into the project popup work too */
+    var warmed = {};
+    function warm(ev) {     /* start downloading the diagram as soon as the pointer or focus reaches its button */
+      var b = ev.target.closest && ev.target.closest('.arch-open'); if (!b) return;
+      var k = b.getAttribute('data-arch'), s = document.getElementById('arch-src-' + k);
+      if (s && !warmed[k]) { warmed[k] = new Image(); warmed[k].src = s.textContent.trim(); }
+    }
+    document.addEventListener('pointerover', warm); document.addEventListener('focusin', warm); document.addEventListener('touchstart', warm, { passive: true });
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('.arch-open'); if (!b) return;
+      (function () {
         opener = b;
         var src = document.getElementById('arch-src-' + b.getAttribute('data-arch'));
         if (!src) return;
@@ -1920,7 +1948,7 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
         document.getElementById('arch-title').innerHTML = src.getAttribute('data-title') + ': <em>architecture</em>';
         setZoom(false); body.scrollTop = 0; body.scrollLeft = 0;
         if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-      });
+      })();
     });
     zoom.addEventListener('click', function () { setZoom(!body.classList.contains('zoomed')); });
     img.addEventListener('click', function (ev) {
