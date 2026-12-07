@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root { --ground: #f6efe0; --ink: #1d1913; --muted: #463e31; --rule: #ddcfb2; --gold: #b0852f; --gold-ink: #7d5a12; --pad: clamp(20px, 4vw, 56px); }
+:root { --ground: #f6efe0; --ink: #1d1913; --muted: #463e31; --rule: #ddcfb2; --gold: #b0852f; --gold-ink: #7d5a12; --mark: #efd9a3; --ink-hover: #3a3226; --pad: clamp(20px, 4vw, 56px); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink);
@@ -46,6 +46,20 @@ footer { padding: 18px var(--pad); border-top: 1px solid var(--rule); font-size:
 footer a { color: var(--gold-ink); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .dip .ln { animation: none; stroke-dashoffset: 0; } .dip .tip { animation: none; opacity: 1; } }
 @media (max-width: 420px) { .btn { flex: 1 1 100%; justify-content: center; } }
+
+/* Email: copying it marks the address with the gold highlighter, as on the home page */
+.mail-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.mail { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.15; color: var(--ink); text-decoration: none; overflow-wrap: anywhere;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 86% / 0% .34em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .7s cubic-bezier(.2, .7, .2, 1), color .2s; }
+.mail:hover { color: var(--gold-ink); }
+.mail.is-copied { background-size: 100% .34em; }
+.copy { font: 600 16px/1 "Source Sans 3", sans-serif; background: var(--ink); color: var(--ground); border: 0; border-radius: 999px; padding: 12px 18px; cursor: pointer; }
+.copy:hover { background: var(--ink-hover); }
+.copy:focus-visible, .mail:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { .mail { transition: none; } }
+.reach { margin-top: 34px; display: grid; gap: 10px; }
+.reach-q { font-size: 17px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -67,6 +81,10 @@ footer a { color: var(--gold-ink); font-weight: 600; }
     <a class="btn" href="/#projects">Featured projects</a>
     <a class="btn" href="/setup.html">My setup</a>
   </nav>
+  <div class="reach">
+    <p class="reach-q">Or write to me directly.</p>
+    <p class="mail-line"><a class="mail" id="mail" href="mailto:darpanjiyani78@gmail.com">darpanjiyani78@gmail.com</a><button type="button" class="copy" id="copy-mail" data-goatcounter-click="copy-email">Copy email</button><span class="sr-only" id="copy-status" aria-live="polite"></span></p>
+  </div>
 </main>
 <footer>darpanjiyani.com &nbsp;·&nbsp; <a href="/#contact">Get in touch</a></footer>
 <script>
@@ -78,6 +96,24 @@ footer a { color: var(--gold-ink); font-weight: 600; }
     s.setAttribute('data-goatcounter', 'https://darpanjiyani.goatcounter.com/count');
     document.body.appendChild(s);
   }
+</script>
+<script>
+  /* Copy email: the address gets the gold highlighter for a moment */
+  (function () {
+    var btn = document.getElementById('copy-mail'); if (!btn) return;
+    var mailEl = document.getElementById('mail'), mail = mailEl.textContent, status = document.getElementById('copy-status'), timer;
+    btn.style.minWidth = btn.offsetWidth + 'px';
+    btn.addEventListener('click', function () {
+      function done(ok) {
+        clearTimeout(timer);
+        btn.textContent = ok ? 'Copied' : 'Select the address to copy';
+        status.textContent = ok ? 'Email address copied' : '';
+        mailEl.classList.toggle('is-copied', ok);
+        timer = setTimeout(function () { btn.textContent = 'Copy email'; status.textContent = ''; mailEl.classList.remove('is-copied'); }, 2400);
+      }
+      try { navigator.clipboard.writeText(mail).then(function () { done(true); }, function () { done(false); }); } catch (err) { done(false); }
+    });
+  })();
 </script>
 </body>
 </html>
