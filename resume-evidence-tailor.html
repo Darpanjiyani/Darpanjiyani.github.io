@@ -30,10 +30,9 @@
 <style>
 :root { --ground: #f6efe0; --panel: #fbf7ee; --ink: #1d1913; --muted: #463e31; --rule: #ddcfb2; --gold: #b0852f; --gold-ink: #7d5a12; --mark: #efd9a3; --ink-hover: #3a3226; --pad: clamp(20px, 4vw, 56px); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { background: var(--ground); color: var(--ink); font: 400 19px/1.7 "Source Sans 3", system-ui, sans-serif; }
-body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
-  background: repeating-linear-gradient(90deg, transparent 0 131px, rgba(176, 133, 47, .07) 131px 132px); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; scrollbar-color: var(--gold) var(--ground); caret-color: var(--gold-ink); }
+::selection { background: var(--mark); color: var(--ink); }
+body { background: var(--ground); color: var(--ink); font: 400 19px/1.7 "Source Sans 3", system-ui, sans-serif; overflow-x: clip; }
 a { color: inherit; }
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--pad);
   background: rgba(246, 239, 224, .94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
@@ -45,14 +44,13 @@ a { color: inherit; }
 .cv { font-weight: 600; font-size: 16px; text-decoration: none; padding: 7px 16px; border: 1.5px solid var(--ink); border-radius: 999px; }
 .cv:hover { background: var(--ink); color: var(--ground); }
 article { max-width: 740px; margin: 0 auto; padding: clamp(40px, 7vw, 84px) var(--pad) 40px; }
-.kick { font-weight: 700; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-ink); }
+.kick { font-weight: 700; font-size: 15.5px; color: var(--gold-ink); }
 h1 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(36px, 5.4vw, 58px); line-height: 1.08; letter-spacing: -.015em; margin-top: 14px; text-wrap: balance; }
-h1 em { font-style: italic; font-weight: 400; color: var(--gold-ink); }
 .dek { font-size: 21px; color: var(--muted); margin-top: 18px; text-wrap: pretty; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; padding-top: 16px; border-top: 1.5px solid var(--gold); font-size: 16px; color: var(--muted); }
 .meta a { color: var(--ink); font-weight: 600; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 h2 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; margin: 54px 0 14px; text-wrap: balance; }
-h2 .n { display: block; font-family: "Source Sans 3", sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 6px; }
+h2 .n { display: block; font-family: "Source Sans 3", sans-serif; font-size: 15.5px; font-weight: 700; color: var(--gold-ink); margin-bottom: 6px; }
 p { margin: 14px 0; text-wrap: pretty; }
 strong { font-weight: 700; }
 code, .flow { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .86em; }
@@ -89,7 +87,7 @@ details.tbl td, details.tbl th { text-align: left; padding: 5px 8px; border-bott
 .btn.primary { background: var(--ink); color: var(--ground); }
 .btn.primary:hover { background: var(--gold-ink); border-color: var(--gold-ink); }
 .btn:not(.primary):hover { background: rgba(176, 133, 47, .12); }
-footer { max-width: 740px; margin: 0 auto; padding: 22px var(--pad) 40px; border-top: 1px solid var(--rule); font-size: 15.5px; color: var(--muted); }
+footer { max-width: 740px; margin: 0 auto; padding: 22px var(--pad) 40px; border-top: 1px solid var(--rule); font-size: 15.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 22px; }
 footer a { color: var(--gold-ink); font-weight: 600; }
 @media (max-width: 520px) { body { font-size: 18px; } .back .bk-l { display: none; } .back .bk-p { text-transform: capitalize; } .big { grid-template-columns: 1fr; } .btn { flex: 1 1 100%; justify-content: center; } .name { font-size: 20px; } }
 @media (max-width: 350px) { .name { display: none; } }
@@ -126,8 +124,8 @@ footer a { color: var(--gold-ink); font-weight: 600; }
 </header>
 
 <article>
-  <p class="kick">Project story · Resume Evidence Tailor</p>
-  <h1>How I stopped my AI from <em>inventing facts</em> on my resume</h1>
+  <p class="kick">Project story: Resume Evidence Tailor</p>
+  <h1>How I stopped my AI from inventing facts on my resume</h1>
   <p class="dek">A Claude skill that tailors my resume to a job in about 2 minutes, using only work I've actually done.</p>
   <p class="meta"><span>Darpan Jiyani</span><span>November 2026</span><span>5 min read</span><a href="https://github.com/Darpanjiyani/claude-resume-evidence-tailor" target="_blank" rel="noopener">Code ↗</a></p>
 
@@ -174,14 +172,14 @@ footer a { color: var(--gold-ink); font-weight: 600; }
   <nav class="cta" aria-label="Next">
     <a class="btn primary" href="https://github.com/Darpanjiyani/claude-resume-evidence-tailor" target="_blank" rel="noopener">Read the code ↗</a>
     <a class="btn" href="index.html#p-resume-evidence-tailor">See the project</a>
-    <a class="btn" href="text-to-sql-accuracy.html">Next story: text-to-SQL →</a>
+    <a class="btn" href="text-to-sql-accuracy.html">Next story: text-to-SQL</a>
   </nav>
   <div class="reach">
     <p class="reach-q">Questions about this project?</p>
     <p class="mail-line"><a class="mail" id="mail" href="mailto:darpanjiyani78@gmail.com">darpanjiyani78@gmail.com</a><button type="button" class="copy" id="copy-mail" data-goatcounter-click="copy-email">Copy email</button><span class="sr-only" id="copy-status" aria-live="polite"></span></p>
   </div>
 </article>
-<footer>Darpan Jiyani · AI Data Engineer · <a href="index.html">darpanjiyani.com</a> · <a href="index.html#contact">Get in touch</a></footer>
+<footer><span>Darpan Jiyani, AI Data Engineer</span><a href="index.html">darpanjiyani.com</a><a href="index.html#contact">Get in touch</a></footer>
 
 <script>
   /* GoatCounter, on the live site only */
