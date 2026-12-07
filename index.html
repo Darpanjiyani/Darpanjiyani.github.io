@@ -118,7 +118,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; overflow-x: clip; scrollbar-color: var(--gold) var(--ground); accent-color: var(--gold-ink); caret-color: var(--gold-ink); }
+::selection { background: var(--mark); color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 body { overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
@@ -392,6 +394,9 @@ details[open] > summary .more-close { display: inline; }
 .mail-line { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .mail { font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: clamp(30px, 5.6vw, 62px); line-height: 1.05; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; letter-spacing: -.02em; }
 .mail:hover { color: var(--gold-ink); }
+.mail { background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 86% / 0% .34em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .7s var(--ease), color .2s; }
+.mail.is-copied { background-size: 100% .34em; }
+@media (prefers-reduced-motion: reduce) { .mail { transition: none; } }
 .copy { font: 600 16px/1 var(--font-body); background: var(--ink); color: var(--ground); border: 0; border-radius: 999px; padding: 12px 18px; cursor: pointer; }
 .copy:hover { background: var(--ink-hover); }
 .c-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
@@ -1587,7 +1592,7 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
       <div class="contact-big">
         <div class="mail-line">
           <a class="mail" href="mailto:darpanjiyani78@gmail.com" id="mail">darpanjiyani78@gmail.com</a>
-          <button type="button" class="copy" id="copy-mail">Copy email</button>
+          <button type="button" class="copy" id="copy-mail">Copy email</button><span class="sr-only" id="copy-status" aria-live="polite"></span>
         </div>
         <ul class="c-grid">
           <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/darpanjiyani" target="_blank" rel="noopener">linkedin.com/in/darpanjiyani</a></li>
@@ -2214,12 +2219,22 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
     document.body.appendChild(s);
   })();
 
+  /* For the engineers who open the console */
+  try {
+    console.log('%cDarpan Jiyani%c\nYou opened the console, so you probably build things too.\nThis page is built by a small Python script and served by GitHub Pages.\n\nProjects  https://github.com/Darpanjiyani\nEmail     ' + document.getElementById('mail').textContent,
+      'font: italic 600 20px Georgia, serif; color: ' + getComputedStyle(document.documentElement).getPropertyValue('--gold-ink').trim() + ';', 'font: 13px/1.6 ui-monospace, monospace; color: inherit;');
+  } catch (err) {}
+
   var btn = document.getElementById('copy-mail');
-  var mail = document.getElementById('mail').textContent;
+  var mailEl = document.getElementById('mail'), mail = mailEl.textContent, status = document.getElementById('copy-status'), timer;
+  btn.style.minWidth = btn.offsetWidth + 'px';     /* the label can change without the button jumping */
   btn.addEventListener('click', function () {
     function done(ok) {
+      clearTimeout(timer);
       btn.textContent = ok ? 'Copied' : 'Select the address to copy';
-      setTimeout(function () { btn.textContent = 'Copy email'; }, 2200);
+      status.textContent = ok ? 'Email address copied' : '';
+      mailEl.classList.toggle('is-copied', ok);
+      timer = setTimeout(function () { btn.textContent = 'Copy email'; status.textContent = ''; mailEl.classList.remove('is-copied'); }, 2400);
     }
     try {
       navigator.clipboard.writeText(mail).then(function () { done(true); }, function () { done(false); });
