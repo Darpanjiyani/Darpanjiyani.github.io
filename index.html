@@ -182,7 +182,7 @@ strong { font-weight: 700; }
 }
 
 /* Hero */
-.hero { padding-block: 40px 72px; }
+.hero { padding-block: 40px 0; }
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 400;
@@ -268,11 +268,17 @@ strong { font-weight: 700; }
 .btn-sub { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--mark); }
 
 /* Sections */
-section { padding: 40px 0 80px; }
-.sec-head { border-top: 1px solid var(--gold); padding-top: 20px; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 8px var(--gap); align-items: baseline; margin-bottom: 8px; }
-.sec-num { font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--gold-ink); }
+/* Rhythm. The page reads in five chapters: Why me, Experience, Work, Background, Contact.
+   Only a chapter opens with a gold rule, after a long pause. A section inside a chapter has no rule,
+   a shorter pause and a smaller heading, so it reads as part of the chapter above it. */
+:root { --chapter-gap: clamp(88px, 9vw, 136px); --sub-gap: clamp(52px, 5vw, 72px); }
+section { padding: 0; margin-top: var(--chapter-gap); }
+section.sub { margin-top: var(--sub-gap); }
+.sec-head { border-top: 2px solid var(--gold); padding-top: 24px; display: grid; gap: 8px; margin-bottom: 8px; }
+.sub .sec-head { border-top: 0; padding-top: 0; }
+.sub .sec-head h2 { font-size: clamp(30px, 3.4vw, 40px); }
 .sec-head h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 5.4vw, 60px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
-.sec-head p { grid-column: 2; font-size: 18.5px; color: var(--muted); max-width: 66ch; margin-top: 6px; }
+.sec-head p { font-size: 18.5px; color: var(--muted); max-width: 66ch; margin-top: 6px; }
 /* Project stories: two cards that open the write-up pages */
 .stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 30px; }
 .story { display: flex; flex-direction: column; gap: 10px; padding: 28px 30px 26px; text-decoration: none; color: var(--ink);
@@ -498,7 +504,8 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
 
 
 /* Invitation to the setup page */
-.invite { padding: 10px 0 70px; }
+.invite { margin-top: var(--chapter-gap); }
+#contact { margin-top: var(--sub-gap); padding-bottom: 80px; }   /* the setup card opens the last chapter; contact closes it */
 .inv-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch; text-decoration: none; color: var(--ink); background: var(--ink); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; box-shadow: 0 26px 60px -34px var(--shade-card-65); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
 .inv-card:hover { color: var(--ink); transform: translateY(-4px); box-shadow: 0 34px 70px -34px var(--shade-card-75); }
 .inv-img { display: block; width: 100%; height: 100%; min-height: 260px; object-fit: cover; transition: transform 1.2s var(--ease); }
@@ -587,11 +594,9 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
 @media (max-width: 820px) { .open-to { border-radius: 14px; } }
 
 /* What I bring to a team */
-.bring { margin-top: 56px; border-top: 1px solid var(--gold); padding-top: 14px; }
+.bring { margin-top: var(--sub-gap); }
 .bring-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-.bring-list li { background: var(--panel); border: 1px solid var(--rule); border-top: 2px solid var(--gold); padding: 22px 24px 24px; display: grid; gap: 10px; align-content: start; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
-.bring-list li:hover { transform: translateY(-4px); box-shadow: 0 18px 32px -22px var(--shade-45); }
-.b-num { font-family: var(--font-display); font-style: italic; font-size: 30px; line-height: 1; color: var(--gold-ink); }
+.bring-list li { background: var(--panel); border: 1px solid var(--rule); border-top: 2px solid var(--gold); padding: 22px 24px 24px; display: grid; gap: 10px; align-content: start; }
 .bring-list h3 { font-family: var(--font-display); font-weight: 500; font-size: 23px; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
 .bring-list p { font-size: 17.5px; line-height: 1.55; color: var(--muted); }
 @media (max-width: 1180px) { .bring-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -669,7 +674,7 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
 @media (max-width: 820px) { .proof { padding: 18px 18px 14px; } .pf-was { font-size: 24px; } }
 
 /* ---------- Why me, for your team ---------- */
-.fit { margin-top: 72px; border-top: 1px solid var(--gold); padding-top: 14px; }
+.fit { margin-top: var(--chapter-gap); border-top: 2px solid var(--gold); padding-top: 16px; }
 .fit-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -.015em; max-width: 34ch; margin-top: 10px; text-wrap: balance; }
 .fit-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; }
 .fit-ask { font-family: var(--font-display); font-style: italic; font-size: 22px; color: var(--muted); }
@@ -699,7 +704,6 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
 .fit-lab { font-size: 14.5px; font-weight: 700; color: var(--gold-ink); margin-right: 8px; }
 .fit-sep { color: var(--gold); margin: 0 6px; }
 .fit-mail { flex: 0 1 auto; max-width: 100%; line-height: 1.3; text-align: left; }
-.bring { margin-top: 64px; }
 @media (max-width: 820px) {
   .fit-panel { padding: 20px 18px; }
   .fit-th { display: none; }
@@ -728,8 +732,6 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
 
 
 /* Contact: everything shares the heading's left edge (second column) */
-.contact-big { margin-left: calc(var(--col) + var(--gap)); }
-@media (max-width: 820px) { .contact-big { margin-left: 0; } }
 @media (max-width: 560px) { .mail { font-size: 6.6vw; overflow-wrap: normal; white-space: nowrap; } }
 
 /* Closing word band: DATA ◇ AI ◇ CLAUDE ◇ ENGINEERING, scrolling while on screen */
@@ -838,8 +840,6 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
   .lede { font-size: 22px; }
   .l-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 0 16px; }
   .l-diff { flex-wrap: wrap; white-space: normal; font-size: clamp(30px, 8vw, 40px); }
-  .sec-head { grid-template-columns: minmax(0, 1fr); }
-  .sec-head p { grid-column: 1; }
   .project, .job, .s-row, .row { grid-template-columns: minmax(0, 1fr); }
   .row .p-num { font-size: 40px; }
   .p-fig { flex-direction: row; align-items: baseline; gap: 14px; }
@@ -888,18 +888,18 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
 
 <nav class="spy" aria-label="On this page">
   <ol>
-    <li><a href="#top"><span class="n">i</span>Intro</a></li>
-    <li><a href="#why"><span class="n">&#9671;</span>Why me</a></li>
-    <li><a href="#bring"><span class="n">&#9671;</span>What I bring</a></li>
-    <li><a href="#experience"><span class="n">01</span>Experience</a></li>
-    <li><a href="#projects"><span class="n">02</span>Featured projects</a></li>
-    <li><a href="#more-projects"><span class="n">03</span>More projects</a></li>
-    <li><a href="#stories"><span class="n">&#9671;</span>Project stories</a></li>
-    <li><a href="#skills"><span class="n">04</span>Skills</a></li>
-    <li><a href="#education"><span class="n">05</span>Education</a></li>
-    <li><a href="#behind"><span class="n">&#9671;</span>Behind the work</a></li>
-    <li><a href="#contact"><span class="n">06</span>Contact</a></li>
-    <li><a href="setup.html"><span class="n">&rarr;</span>My setup</a></li>
+    <li><a href="#top">Intro</a></li>
+    <li><a href="#why">Why me</a></li>
+    <li><a href="#bring">What I bring</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Featured projects</a></li>
+    <li><a href="#more-projects">More projects</a></li>
+    <li><a href="#stories">Project stories</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#behind">Behind the work</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="setup.html">My setup</a></li>
   </ol>
 </nav>
 
@@ -911,17 +911,17 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
   <p class="label dr-lab">On this page</p>
   <nav aria-label="On this page">
     <ol class="dr-list">
-      <li><a href="#top"><span class="n">i</span>Intro</a></li>
-      <li><a href="#why"><span class="n">&#9671;</span>Why me</a></li>
-      <li><a href="#bring"><span class="n">&#9671;</span>What I bring</a></li>
-      <li><a href="#experience"><span class="n">01</span>Experience</a></li>
-      <li><a href="#projects"><span class="n">02</span>Featured projects</a></li>
-      <li><a href="#more-projects"><span class="n">03</span>More projects</a></li>
-    <li><a href="#stories"><span class="n">&#9671;</span>Project stories</a></li>
-      <li><a href="#skills"><span class="n">04</span>Skills</a></li>
-      <li><a href="#education"><span class="n">05</span>Education</a></li>
-      <li><a href="#behind"><span class="n">&#9671;</span>Behind the work</a></li>
-      <li><a href="#contact"><span class="n">06</span>Contact</a></li>
+      <li><a href="#top">Intro</a></li>
+      <li><a href="#why">Why me</a></li>
+      <li><a href="#bring">What I bring</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Featured projects</a></li>
+      <li><a href="#more-projects">More projects</a></li>
+    <li><a href="#stories">Project stories</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#behind">Behind the work</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ol>
   </nav>
   <div class="dr-foot">
@@ -1076,10 +1076,10 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
     <div class="bring reveal" id="bring" aria-labelledby="bring-title">
       <p class="label" id="bring-title">What I bring to a team</p>
       <ol class="bring-list">
-        <li><span class="b-num">01</span><h3>I make slow data fast.</h3><p>Incremental loads, change detection and partitioning, so dashboards refresh in seconds and test analysis takes minutes, not days.</p></li>
-        <li><span class="b-num">02</span><h3>I build AI tools you can trust.</h3><p>I write the test questions first, keep the database read-only, and check every number in code before anyone sees it.</p></li>
-        <li><span class="b-num">03</span><h3>My dashboards get used, not just built.</h3><p>My dashboards and reports serve operators, supervisors, plant managers and client teams.</p></li>
-        <li><span class="b-num">04</span><h3>I own pipelines end to end.</h3><p>At Cerebulb I built the whole path: sensor APIs every minute → S3 → PySpark on EMR → Redshift star schema → Tableau dashboards.</p></li>
+        <li><h3>I make slow data fast.</h3><p>Incremental loads, change detection and partitioning, so dashboards refresh in seconds and test analysis takes minutes, not days.</p></li>
+        <li><h3>I build AI tools you can trust.</h3><p>I write the test questions first, keep the database read-only, and check every number in code before anyone sees it.</p></li>
+        <li><h3>My dashboards get used, not just built.</h3><p>My dashboards and reports serve operators, supervisors, plant managers and client teams.</p></li>
+        <li><h3>I own pipelines end to end.</h3><p>At Cerebulb I built the whole path: sensor APIs every minute → S3 → PySpark on EMR → Redshift star schema → Tableau dashboards.</p></li>
       </ol>
     </div>
   </div>
@@ -1087,7 +1087,6 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
   <section id="experience" data-spy>
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-num">01</span>
         <h2>Experience</h2>
         <p>RF test data, semiconductor manufacturing and industrial IoT.</p>
       </div>
@@ -1131,7 +1130,6 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
   <section id="projects" data-spy>
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-num">02</span>
         <h2>Featured projects</h2>
         <p>The five I would show first. Each one links to its code.</p>
       </div>
@@ -1285,10 +1283,9 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
     </div>
   </section>
 
-  <section id="more-projects" data-spy>
+  <section id="more-projects" class="sub" data-spy>
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-num">03</span>
         <h2>More projects</h2>
         <p>12 more, from lakehouse builds to full-stack apps. Use the arrows, swipe, or drag to browse. Open any card for the full story.</p>
       </div>
@@ -1515,10 +1512,9 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
     </div>
   </section>
 
-  <section id="stories" data-spy>
+  <section id="stories" class="sub" data-spy>
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-num">&#9671;</span>
         <h2>Project stories</h2>
         <p>The thinking behind two projects: what went wrong, what I changed, and what I learned.</p>
       </div>
@@ -1542,7 +1538,6 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
   <section id="skills" data-spy>
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-num">04</span>
         <h2>Skills</h2>
         <p>Tools I have used at work or in the projects above.</p>
       </div>
@@ -1550,10 +1545,9 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
     </div>
   </section>
 
-  <section id="education" data-spy>
+  <section id="education" class="sub" data-spy>
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-num">05</span>
         <h2>Education</h2>
       </div>
       
@@ -1585,7 +1579,6 @@ footer .sig { font-family: var(--font-display); font-style: italic; font-size: 1
   <section id="contact" data-spy>
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-num">06</span>
         <h2>Thank you for exploring my work.</h2>
         <p>Have a suggestion, want to work together, or want to explore a new AI tool? Let's talk. I'm open to Data Engineering, Software Engineering, Data Science and AI Engineering roles.</p>
       </div>
